@@ -1,0 +1,10 @@
+[
+  { "year": 2019, "make": "Honda", "model": "Civic", "trim": "1.5L Turbo", "combinedMpg": 36, "cityMpg": 32, "highwayMpg": 42, "tankGallons": 12.4 },
+  { "year": 2021, "make": "Toyota", "model": "Camry", "trim": "2.5L", "combinedMpg": 32, "cityMpg": 28, "highwayMpg": 39, "tankGallons": 15.8 },
+  { "year": 2020, "make": "Ford", "model": "F-150", "trim": "3.5L V6", "combinedMpg": 20, "cityMpg": 18, "highwayMpg": 24, "tankGallons": 26.0 },
+  { "year": 2022, "make": "Tesla", "model": "Model 3", "trim": "RWD", "combinedMpg": 132, "cityMpg": 138, "highwayMpg": 126, "tankGallons": 0 },
+  { "year": 2018, "make": "Subaru", "model": "Outback", "trim": "2.5i", "combinedMpg": 28, "cityMpg": 25, "highwayMpg": 32, "tankGallons": 18.5 },
+  { "year": 2023, "make": "Honda", "model": "CR-V", "trim": "1.5T AWD", "combinedMpg": 30, "cityMpg": 27, "highwayMpg": 32, "tankGallons": 14.0 },
+  { "year": 2017, "make": "Chevrolet", "model": "Malibu", "trim": "1.5T", "combinedMpg": 31, "cityMpg": 27, "highwayMpg": 36, "tankGallons": 15.8 },
+  { "year": 2021, "make": "Jeep", "model": "Grand Cherokee", "trim": "3.6L V6", "combinedMpg": 22, "cityMpg": 19, "highwayMpg": 26, "tankGallons": 24.6 }
+]

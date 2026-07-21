@@ -1,0 +1,22 @@
+{
+  "ORD-DEN": {
+    "routeName": "I-80 W",
+    "distanceMiles": 1003,
+    "driveMinutes": 880,
+    "originLabel": "Chicago, IL",
+    "destinationLabel": "Denver, CO",
+    "origin": { "lat": 41.8781, "lon": -87.6298 },
+    "destination": { "lat": 39.7392, "lon": -104.9903 },
+    "path": [
+      { "lat": 41.8781, "lon": -87.6298 },
+      { "lat": 41.5868, "lon": -93.6250 },
+      { "lat": 41.2565, "lon": -95.9345 },
+      { "lat": 41.1400, "lon": -100.7601 },
+      { "lat": 40.5853, "lon": -102.6033 },
+      { "lat": 39.7392, "lon": -104.9903 }
+    ],
+    "overnightStops": [
+      { "city": "Omaha", "state": "NE", "milesFromStart": 500, "legMinutes": 440 }
+    ]
+  }
+}

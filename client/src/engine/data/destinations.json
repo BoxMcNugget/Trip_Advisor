@@ -1,0 +1,30 @@
+{
+  "DEN": {
+    "city": "Denver",
+    "region": "Colorado",
+    "avgHotelPerNight": 146,
+    "foodPerDay": 52,
+    "weatherNote": "Denver sits at 5,280 ft — plan for thinner air your first day and cool August evenings.",
+    "advisory": {
+      "level": 1,
+      "title": "Level 1 · Exercise normal precautions",
+      "summary": "No travel bans or entry restrictions for domestic U.S. travel. Standard ID requirements apply.",
+      "source": "U.S. Department of State travel advisories",
+      "updatedText": "Updated Jul 2026"
+    },
+    "lodging": [
+      { "name": "The Maven Hotel", "area": "Downtown (Dairy Block)", "rating": 4.6, "reviews": 2140, "pricePerNight": 169, "note": "Free wifi" },
+      { "name": "Hampton Inn Denver", "area": "Cherry Creek", "rating": 4.3, "reviews": 1880, "pricePerNight": 132, "note": "Breakfast included" },
+      { "name": "The Ramble Hotel", "area": "RiNo Art District", "rating": 4.7, "reviews": 960, "pricePerNight": 198, "note": "Boutique" }
+    ],
+    "food": {
+      "perDay": 52,
+      "items": [
+        { "label": "Coffee", "amount": 4.80 },
+        { "label": "Casual lunch", "amount": 16 },
+        { "label": "Dinner for two", "amount": 62 },
+        { "label": "Local transit / day", "amount": 6.50 }
+      ]
+    }
+  }
+}

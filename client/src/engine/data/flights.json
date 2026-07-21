@@ -1,0 +1,92 @@
+{
+  "ORD-DEN": [
+    {
+      "id": "ua1523",
+      "carrier": "United Airlines", "carrierCode": "UA", "color": "#1a3d8f",
+      "aircraft": "Boeing 737", "flightNumber": "UA 1523",
+      "price": 188, "rating": 4.5, "ratingCount": 8620, "durationMinutes": 165,
+      "segments": [
+        { "fromCode": "ORD", "toCode": "DEN", "departure": "2026-08-14T07:05:00", "arrival": "2026-08-14T09:50:00", "durationMinutes": 165, "gate": "B6", "terminal": "1" }
+      ],
+      "layovers": [],
+      "amenities": { "wifi": "$8 · paid", "entertainment": "Seatback screen", "meal": "Snack only", "power": "USB-A + USB-C", "freeBags": 0 },
+      "highlights": ["Nonstop", "Top-rated airline"],
+      "priceBreakdown": { "lines": [ { "label": "Base fare (round trip)", "amount": 142 }, { "label": "Taxes & fees", "amount": 46 }, { "label": "Seat selection", "amount": 0, "included": true } ], "total": 188 },
+      "bookingUrl": "https://www.united.com"
+    },
+    {
+      "id": "f9812",
+      "carrier": "Frontier Airlines", "carrierCode": "F9", "color": "#0b7d3e",
+      "aircraft": "Airbus A320", "flightNumber": "F9 812",
+      "price": 96, "rating": 3.7, "ratingCount": 4110, "durationMinutes": 315,
+      "segments": [
+        { "fromCode": "ORD", "toCode": "MCI", "departure": "2026-08-14T06:20:00", "arrival": "2026-08-14T07:55:00", "durationMinutes": 95 },
+        { "fromCode": "MCI", "toCode": "DEN", "departure": "2026-08-14T09:20:00", "arrival": "2026-08-14T11:35:00", "durationMinutes": 135 }
+      ],
+      "layovers": [ { "airportCode": "MCI", "minutes": 85 } ],
+      "amenities": { "wifi": "None", "entertainment": "None", "meal": "For purchase", "power": "None", "freeBags": 0 },
+      "highlights": ["1 stop · MCI", "Lowest fare"],
+      "priceBreakdown": { "lines": [ { "label": "Base fare (round trip)", "amount": 78 }, { "label": "Taxes & fees", "amount": 18 } ], "total": 96 },
+      "bookingUrl": "https://www.flyfrontier.com"
+    },
+    {
+      "id": "aa2044",
+      "carrier": "American Airlines", "carrierCode": "AA", "color": "#c8102e",
+      "aircraft": "Boeing 737 MAX", "flightNumber": "AA 2044",
+      "price": 214, "rating": 4.2, "ratingCount": 7015, "durationMinutes": 153,
+      "segments": [
+        { "fromCode": "ORD", "toCode": "DEN", "departure": "2026-08-14T09:40:00", "arrival": "2026-08-14T12:13:00", "durationMinutes": 153, "gate": "H12", "terminal": "3" }
+      ],
+      "layovers": [],
+      "amenities": { "wifi": "Free", "entertainment": "Stream to device", "meal": "Snack", "power": "USB-C", "freeBags": 0 },
+      "highlights": ["Nonstop", "Free wifi + snack"],
+      "priceBreakdown": { "lines": [ { "label": "Base fare (round trip)", "amount": 168 }, { "label": "Taxes & fees", "amount": 46 }, { "label": "Seat selection", "amount": 0, "included": true } ], "total": 214 },
+      "bookingUrl": "https://www.aa.com"
+    },
+    {
+      "id": "wn466",
+      "carrier": "Southwest Airlines", "carrierCode": "WN", "color": "#2f4a8c",
+      "aircraft": "Boeing 737-800", "flightNumber": "WN 466",
+      "price": 203, "rating": 4.4, "ratingCount": 9240, "durationMinutes": 170,
+      "segments": [
+        { "fromCode": "MDW", "toCode": "DEN", "departure": "2026-08-14T14:15:00", "arrival": "2026-08-14T17:05:00", "durationMinutes": 170, "gate": "A4", "terminal": "A" }
+      ],
+      "layovers": [],
+      "amenities": { "wifi": "$8 · paid", "entertainment": "Free streaming", "meal": "Snack", "power": "None", "freeBags": 2 },
+      "highlights": ["Nonstop", "2 free bags"],
+      "priceBreakdown": { "lines": [ { "label": "Base fare (round trip)", "amount": 165 }, { "label": "Taxes & fees", "amount": 38 }, { "label": "Bags", "amount": 0, "included": true } ], "total": 203 },
+      "bookingUrl": "https://www.southwest.com"
+    },
+    {
+      "id": "dl1447",
+      "carrier": "Delta Air Lines", "carrierCode": "DL", "color": "#003268",
+      "aircraft": "Airbus A319", "flightNumber": "DL 1447",
+      "price": 176, "rating": 4.3, "ratingCount": 6580, "durationMinutes": 240,
+      "segments": [
+        { "fromCode": "ORD", "toCode": "MSP", "departure": "2026-08-14T12:30:00", "arrival": "2026-08-14T13:45:00", "durationMinutes": 75 },
+        { "fromCode": "MSP", "toCode": "DEN", "departure": "2026-08-14T14:45:00", "arrival": "2026-08-14T16:30:00", "durationMinutes": 105 }
+      ],
+      "layovers": [ { "airportCode": "MSP", "minutes": 60 } ],
+      "amenities": { "wifi": "Free", "entertainment": "Seatback screen", "meal": "Snack", "power": "USB-A + USB-C", "freeBags": 0 },
+      "highlights": ["1 stop · MSP", "Free wifi"],
+      "priceBreakdown": { "lines": [ { "label": "Base fare (round trip)", "amount": 138 }, { "label": "Taxes & fees", "amount": 38 } ], "total": 176 },
+      "bookingUrl": "https://www.delta.com"
+    },
+    {
+      "id": "nk615",
+      "carrier": "Spirit Airlines", "carrierCode": "NK", "color": "#ffd200",
+      "aircraft": "Airbus A320neo", "flightNumber": "NK 615",
+      "price": 112, "rating": 3.4, "ratingCount": 3020, "durationMinutes": 430,
+      "segments": [
+        { "fromCode": "ORD", "toCode": "STL", "departure": "2026-08-14T05:45:00", "arrival": "2026-08-14T06:55:00", "durationMinutes": 70 },
+        { "fromCode": "STL", "toCode": "MCI", "departure": "2026-08-14T08:10:00", "arrival": "2026-08-14T09:15:00", "durationMinutes": 65 },
+        { "fromCode": "MCI", "toCode": "DEN", "departure": "2026-08-14T10:40:00", "arrival": "2026-08-14T12:55:00", "durationMinutes": 135 }
+      ],
+      "layovers": [ { "airportCode": "STL", "minutes": 75 }, { "airportCode": "MCI", "minutes": 85 } ],
+      "amenities": { "wifi": "None", "entertainment": "None", "meal": "For purchase", "power": "None", "freeBags": 0 },
+      "highlights": ["2 stops", "Budget carrier"],
+      "priceBreakdown": { "lines": [ { "label": "Base fare (round trip)", "amount": 84 }, { "label": "Taxes & fees", "amount": 28 } ], "total": 112 },
+      "bookingUrl": "https://www.spirit.com"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# ---- .NET ----
+bin/
+obj/
+*.user
+.vs/
+
+# ---- Node / React ----
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# ---- Env / secrets ----
+.env
+.env.*
+!.env.example
+.dev.vars
+appsettings.*.Local.json
+
+# ---- Cloudflare ----
+.wrangler/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+*.suo
