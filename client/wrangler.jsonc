@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers config — deploys the React site (dist) as static assets with a
+  // Worker (worker.ts) that handles /api/* using the real API keys (set as secrets in
+  // the dashboard). Docs: https://developers.cloudflare.com/workers/static-assets/
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "trip-advisor",
+  "main": "worker.ts",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  }
+}
