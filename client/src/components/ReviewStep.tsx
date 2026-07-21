@@ -34,7 +34,7 @@ export function ReviewStep({ option, response, onBack }: Props) {
               <span className="badge badge-soft">{isCar ? `Driving route · ${route.distanceMiles.toLocaleString()} mi` : `Great-circle · ${route.distanceMiles.toLocaleString()} mi`}</span>
             </div>
             <div className="panel-b">
-              <RouteMap route={route} />
+              <RouteMap route={route} option={option} />
               <div className="map-legend">
                 <div className="mleg"><span className="md" style={{ background: 'var(--brand)' }} />Origin — {route.originLabel}</div>
                 <div className="mleg"><span className="md" style={{ background: 'var(--accent)' }} />Destination — {route.destinationLabel}</div>

@@ -1,14 +1,14 @@
-import airportsJson from './data/airports.json'
 import flightsJson from './data/flights.json'
 import vehiclesJson from './data/vehicles.json'
 import fuelJson from './data/fuel.json'
 import routesJson from './data/routes.json'
 import destinationsJson from './data/destinations.json'
-import type { Airport, VehicleSpec, DestinationOverview, GeoPoint, OvernightStop } from '../types'
+import type { VehicleSpec, DestinationOverview, GeoPoint, OvernightStop } from '../types'
 
-// ---- Shapes of the bundled sample JSON (mirror the old C# DTOs) ----
-interface AirportInfo { name: string; city: string; lat: number; lon: number }
+// Airport lookups come from the full OurAirports dataset.
+export { resolveAirport, airportByCode as getAirport } from './airports'
 
+// ---- Shapes of the bundled sample JSON (used only as local-dev fallback now) ----
 export interface FlightDto {
   id: string
   carrier: string
@@ -42,22 +42,13 @@ export interface RouteDataDto {
 
 interface FuelDto { defaultPricePerGallon: number; byRoute: Record<string, number> }
 
-const airports = airportsJson as Record<string, AirportInfo>
 const flights = flightsJson as Record<string, FlightDto[]>
 const vehicles = vehiclesJson as VehicleSpec[]
 const fuel = fuelJson as FuelDto
 const routes = routesJson as Record<string, RouteDataDto>
 const destinations = destinationsJson as Record<string, DestinationOverview>
 
-export const sample = { airports, flights, vehicles, fuel, routes, destinations }
+export const sample = { flights, vehicles, fuel, routes, destinations }
 
 export const routeKey = (origin: string, destination: string): string =>
   `${origin.trim().toUpperCase()}-${destination.trim().toUpperCase()}`
-
-export function resolveAirport(code: string): Airport {
-  const a = airports[code]
-  return a ? { code, name: a.name, city: a.city, lat: a.lat, lon: a.lon } : { code, name: code, city: code, lat: 0, lon: 0 }
-}
-
-export const getAirport = (code: string): Airport | null =>
-  airports[code] ? resolveAirport(code) : null

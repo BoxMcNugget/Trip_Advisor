@@ -4,6 +4,7 @@
 import { onRequestPost as flights } from './functions/api/flights'
 import { onRequestGet as route } from './functions/api/route'
 import { onRequestGet as gas } from './functions/api/gas'
+import { onRequestGet as vehicle } from './functions/api/vehicle'
 
 interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> }
@@ -19,6 +20,7 @@ export default {
     if (url.pathname === '/api/flights' && request.method === 'POST') return flights({ request, env })
     if (url.pathname === '/api/route' && request.method === 'GET') return route({ request, env })
     if (url.pathname === '/api/gas' && request.method === 'GET') return gas({ request, env })
+    if (url.pathname === '/api/vehicle' && request.method === 'GET') return vehicle({ request })
 
     // Everything else: serve the static site.
     return env.ASSETS.fetch(request)

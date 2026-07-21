@@ -1,20 +1,15 @@
-import { SampleDataProvider } from '../../src/engine/providers'
 import { json } from '../_lib/util'
 import { hasEia, getGasPrice, type EiaEnv } from '../_lib/eia'
 
-// GET /api/gas?route=ORD-DEN — US average gas price via EIA when key is set, else sample.
+// GET /api/gas — US average gas price via EIA. Returns an error (never sample data)
+// when the key is missing or the service fails.
 export const onRequestGet = async (ctx: { request: Request; env: EiaEnv }): Promise<Response> => {
-  if (hasEia(ctx.env)) {
-    try {
-      const price = await getGasPrice(ctx.env)
-      if (price > 0) return json({ pricePerGallon: price })
-    } catch {
-      // fall through to sample data
-    }
+  if (!hasEia(ctx.env)) {
+    return json({ error: "Gas prices aren't configured yet (missing EIA_API_KEY)." }, 503)
   }
-
-  const url = new URL(ctx.request.url)
-  const route = url.searchParams.get('route') ?? ''
-  const price = await new SampleDataProvider().getGasPrice(route)
-  return json({ pricePerGallon: price })
+  try {
+    return json({ pricePerGallon: await getGasPrice(ctx.env) })
+  } catch {
+    return json({ error: "We couldn't reach the gas-price service. Please try again later." }, 502)
+  }
 }

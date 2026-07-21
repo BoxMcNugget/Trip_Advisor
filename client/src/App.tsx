@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import type { TripQuery, TravelMode, TravelOption, TripSearchResponse, VehicleSpec } from './types'
+import type { TripQuery, TravelMode, TravelOption, TripSearchResponse } from './types'
 import type { Step, Theme, Weights4 } from './ui'
-import { searchTrips, getVehicles } from './api'
+import { searchTrips } from './api'
 import { shortDate } from './format'
 import { TopBar } from './components/TopBar'
 import { Stepper } from './components/Stepper'
@@ -28,21 +28,16 @@ export default function App() {
   const [mode, setModeState] = useState<TravelMode>('Flight')
   const [query, setQuery] = useState<TripQuery>(initialQuery)
   const [weights, setWeights] = useState<Weights4>(defaultWeights)
-  const [vehicles, setVehicles] = useState<VehicleSpec[]>([])
   const [result, setResult] = useState<TripSearchResponse | null>(null)
   const [selected, setSelected] = useState<TravelOption | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [reloadKey, setReloadKey] = useState(0)
 
   // theme -> <html data-theme>
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
   }, [theme])
-
-  // load the car picker's vehicle list once
-  useEffect(() => {
-    getVehicles().then(setVehicles).catch(() => setVehicles([]))
-  }, [])
 
   // (Re)search whenever we're on the compare step and the inputs change (debounced).
   useEffect(() => {
@@ -64,11 +59,14 @@ export default function App() {
       }
       searchTrips(q)
         .then((r) => setResult(r))
-        .catch((e) => setError(e?.message ?? 'Something went wrong'))
+        .catch((e) => {
+          setResult(null)
+          setError(e?.message ?? "We couldn't retrieve live data right now. Please try again later.")
+        })
         .finally(() => setLoading(false))
     }, 200)
     return () => clearTimeout(handle)
-  }, [step, mode, weights, query])
+  }, [step, mode, weights, query, reloadKey])
 
   const go = (s: Step) => {
     if (s === 'review' && !selected) return
@@ -98,15 +96,23 @@ export default function App() {
       <TopBar onReset={reset} theme={theme} onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')} />
       <Stepper step={step} onGo={go} originCode={query.origin} destCode={query.destination} summary={summary} />
 
-      {error && step === 'compare' && (
-        <div className="wrap"><div className="error-banner">Couldn't load options: {error}. Is the API running on :5076?</div></div>
-      )}
-
       {step === 'trip' && (
-        <TripStep query={query} setQuery={setQuery} mode={mode} setMode={setMode} vehicles={vehicles} onSubmit={() => setStep('compare')} />
+        <TripStep query={query} setQuery={setQuery} mode={mode} setMode={setMode} onSubmit={() => setStep('compare')} />
       )}
       {step === 'compare' && (
-        <CompareStep result={result} loading={loading} mode={mode} setMode={setMode} weights={weights} setWeights={setWeights} onSelect={onSelect} />
+        <CompareStep
+          result={result}
+          loading={loading}
+          error={error}
+          onRetry={() => setReloadKey((k) => k + 1)}
+          mode={mode}
+          setMode={setMode}
+          query={query}
+          setQuery={setQuery}
+          weights={weights}
+          setWeights={setWeights}
+          onSelect={onSelect}
+        />
       )}
       {step === 'review' && selected && result && (
         <ReviewStep option={selected} response={result} onBack={() => setStep('compare')} />
