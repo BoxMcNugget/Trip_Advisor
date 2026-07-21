@@ -7,7 +7,9 @@ export async function getGasPrice(env: EiaEnv): Promise<number> {
   const url =
     'https://api.eia.gov/v2/petroleum/pri/gnd/data/' +
     `?api_key=${env.EIA_API_KEY}` +
-    '&frequency=weekly&data[0]=value&facets[product][]=EPMR' +
+    '&frequency=weekly&data[0]=value' +
+    '&facets[duoarea][]=NUS' +   // U.S. national average
+    '&facets[product][]=EPMR' +  // regular gasoline
     '&sort[0][column]=period&sort[0][direction]=desc&length=1'
 
   const res = await fetch(url)

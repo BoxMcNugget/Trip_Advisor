@@ -1,10 +1,12 @@
-import { Fragment } from 'react'
+import { Fragment, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { TravelOption, RouteInfo, DestinationOverview, TripSearchResponse, Amenities as AmenitiesT } from '../types'
+import type { TravelOption, RouteInfo, TripSearchResponse, Amenities as AmenitiesT } from '../types'
 import { money, duration, clock } from '../format'
 import { downloadReport, printReport } from '../report'
 import { RouteMap } from './RouteMap'
-import { Star, ArrowLeft, ArrowRight, Plane, Car, Clock, Wifi, Tv, Meal, Power, Bolt, Shield, Hotel, Bookmark, Mail, Phone, Download } from '../icons'
+import { Modal } from './Modal'
+import { DestinationInfo } from './DestinationInfo'
+import { Star, ArrowLeft, ArrowRight, Plane, Car, Clock, Wifi, Tv, Meal, Power, Bolt, Bookmark, Mail, Phone, Download } from '../icons'
 
 interface Props {
   option: TravelOption
@@ -16,7 +18,6 @@ const isNone = (s: string) => !s || s.toLowerCase() === 'none'
 
 export function ReviewStep({ option, response, onBack }: Props) {
   const route = response.route
-  const destination = response.destination
   const isCar = option.mode === 'Car'
   const bookingHost = safeHost(option.bookingUrl)
 
@@ -49,7 +50,7 @@ export function ReviewStep({ option, response, onBack }: Props) {
         <BookPanel option={option} res={response} bookingHost={bookingHost} />
       </div>
 
-      {destination && <KnowBeforeYouGo d={destination} />}
+      <DestinationInfo label={route.destinationLabel} coord={route.destination} />
     </section>
   )
 }
@@ -168,12 +169,15 @@ function DriveSummary({ option, route }: { option: TravelOption; route: RouteInf
 function BookPanel({ option, res, bookingHost }: { option: TravelOption; res: TripSearchResponse; bookingHost: string }) {
   const isCar = option.mode === 'Car'
   const pb = option.priceBreakdown
+  const [showPrice, setShowPrice] = useState(false)
   return (
     <div className="panel" style={{ position: 'sticky', top: 150 }}>
       <div className="panel-b">
         <div className="eyebrow">{isCar ? 'Estimated trip cost · round trip' : 'Total · round trip'}</div>
-        <div className="book-price num" style={{ margin: '6px 0 14px' }}>{money(isCar ? (pb?.total ?? option.price) : option.price)}</div>
+        <div className="book-price num" style={{ margin: '6px 0 4px' }}>{money(isCar ? (pb?.total ?? option.price) : option.price)}</div>
+        <button className="pricelink" onClick={() => setShowPrice(true)}>See price breakdown</button>
 
+        <div style={{ marginTop: 10 }} />
         {pb?.lines.map((l, i) => (
           <div key={i} className="brk">
             <span>{l.label}</span>
@@ -183,6 +187,10 @@ function BookPanel({ option, res, bookingHost }: { option: TravelOption; res: Tr
           </div>
         ))}
         <div className="brk total"><span>{isCar ? 'Est. all-in' : 'You pay'}</span><span className="num">{money(pb?.total ?? option.price)}</span></div>
+
+        <Modal open={showPrice} onClose={() => setShowPrice(false)} title="Price breakdown">
+          <PriceDetails option={option} res={res} />
+        </Modal>
 
         <a className="btn btn-accent" href={option.bookingUrl} target="_blank" rel="noopener noreferrer" style={{ width: '100%', marginTop: 16 }}>
           {isCar ? <Car style={{ width: 17, height: 17 }} /> : <ArrowRight style={{ width: 17, height: 17 }} />}
@@ -206,47 +214,32 @@ function BookPanel({ option, res, bookingHost }: { option: TravelOption; res: Tr
   )
 }
 
-function KnowBeforeYouGo({ d }: { d: DestinationOverview }) {
+function PriceDetails({ option, res }: { option: TravelOption; res: TripSearchResponse }) {
+  const travelers = res.query.travelers
+  const total = option.priceBreakdown?.total ?? option.price
+  const isCar = option.mode === 'Car'
   return (
-    <div className="wrap kbyg">
-      <div className="eyebrow">Know before you go · {d.city}, {d.region}</div>
-      <h2 className="sec-head" style={{ fontSize: '1.5rem', fontWeight: 800, margin: '8px 0 18px' }}>On the ground in {d.city}</h2>
-
-      <div className="advisory">
-        <div className="av-ico"><Shield style={{ width: 22, height: 22 }} /></div>
-        <div>
-          <h4>{d.advisory.title}</h4>
-          <p>{d.advisory.summary} {d.weatherNote}</p>
-          <div className="src">Source: {d.advisory.source} · {d.advisory.updatedText}</div>
-        </div>
-      </div>
-
-      <div className="dest-cols">
-        <div>
-          <div className="eyebrow" style={{ marginBottom: 12 }}>Where to stay</div>
-          {d.lodging.slice(0, 2).map((h) => (
-            <div className="hotel" key={h.name}>
-              <div className="himg"><Hotel style={{ width: 26, height: 26 }} /></div>
-              <div>
-                <h4>{h.name}</h4>
-                <div className="hsub">{h.area} · {h.rating} ★ ({h.reviews.toLocaleString()}) · {h.note}</div>
-              </div>
-              <div className="hprice"><b className="num">{money(h.pricePerNight)}</b><span>/ night</span></div>
-            </div>
+    <>
+      <table className="pd-table">
+        <tbody>
+          {option.priceBreakdown?.lines.map((l, i) => (
+            <tr key={i}>
+              <td>{l.label}</td>
+              <td className="num">{l.included && l.amount === 0 ? 'Included' : money(l.amount, l.amount % 1 !== 0)}</td>
+            </tr>
           ))}
-          <p className="disclosure" style={{ marginTop: 6 }}><b>Source:</b> sample lodging data — Booking.com / Expedia partner feeds wire in later.</p>
-        </div>
-        <div>
-          <div className="eyebrow" style={{ marginBottom: 12 }}>Daily budget</div>
-          <div className="panel foodcard">
-            {d.food.items.map((it) => (
-              <div className="foodrow" key={it.label}><span>{it.label}</span><span className="fv num">{money(it.amount, it.amount % 1 !== 0)}</span></div>
-            ))}
-            <div className="foodrow"><span style={{ fontWeight: 800 }}>Typical day, one person</span><span className="fv num">{money(d.food.perDay)} <small>/ day</small></span></div>
-          </div>
-        </div>
-      </div>
-    </div>
+          {!isCar && travelers > 1 && (
+            <tr><td>Per traveler ({travelers})</td><td className="num">{money(total / travelers)}</td></tr>
+          )}
+          <tr className="pd-total"><td>{isCar ? 'Estimated all-in' : 'Total'}</td><td className="num">{money(total)}</td></tr>
+        </tbody>
+      </table>
+      {isCar ? (
+        <p className="disclosure">Estimate from your car's EPA mileage and the current U.S. average gas price. Actual cost varies with traffic, route, and driving style.</p>
+      ) : (
+        <p className="disclosure"><b>About this price:</b> flight prices come from Google Flights and change frequently — the amount on the airline/booking site is final. We rank by overall <i>value</i> (price, time, rating, comfort), so the absolute cheapest flight for your dates may be a different option; use “Get tickets” to compare live prices before booking.</p>
+      )}
+    </>
   )
 }
 

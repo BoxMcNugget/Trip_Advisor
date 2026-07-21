@@ -35,11 +35,25 @@ export async function getModels(year: string, make: string): Promise<string[]> {
   return menuValues(await get(`/vehicle/menu/model?year=${encodeURIComponent(year)}&make=${encodeURIComponent(make)}`))
 }
 
+const opt = (year: string, make: string, model: string) =>
+  `/vehicle/menu/options?year=${encodeURIComponent(year)}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}`
+
 /** Resolves a real MPG spec for a year/make/model (uses the model's first trim). */
 export async function getSpec(year: string, make: string, model: string): Promise<VehicleSpec> {
-  const options = menuItems(await get(
-    `/vehicle/menu/options?year=${encodeURIComponent(year)}&make=${encodeURIComponent(make)}&model=${encodeURIComponent(model)}`,
-  ))
+  let resolvedModel = model
+  let options = menuItems(await get(opt(year, make, model)))
+
+  // EPA lists models with body styles ("Civic 4Dr"), so a base name like "Civic" returns
+  // nothing. Fall back to the first EPA model that matches the requested name.
+  if (options.length === 0) {
+    const models = menuValues(await get(`/vehicle/menu/model?year=${encodeURIComponent(year)}&make=${encodeURIComponent(make)}`))
+    const q = model.toLowerCase()
+    const match = models.find((m) => m.toLowerCase().startsWith(q)) ?? models.find((m) => m.toLowerCase().includes(q))
+    if (match) {
+      resolvedModel = match
+      options = menuItems(await get(opt(year, make, match)))
+    }
+  }
   if (options.length === 0) throw new Error('epa: no trims')
 
   const v = (await get(`/vehicle/${options[0].value}`)) as Record<string, unknown>
@@ -51,7 +65,7 @@ export async function getSpec(year: string, make: string, model: string): Promis
   return {
     year: Number(year),
     make,
-    model,
+    model: resolvedModel,
     trim: options[0].text ?? '',
     combinedMpg: combined,
     cityMpg: isEv ? (num('cityE') || num('city08')) : num('city08'),

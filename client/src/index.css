@@ -394,3 +394,28 @@
 .selwrap select { -webkit-appearance: none; appearance: none; padding-right: 18px; width: 100%; }
 .selwrap svg { position: absolute; right: 0; pointer-events: none; color: var(--ink-3); }
 .fieldrow.carpick3 { grid-template-columns: 1fr 1fr 1fr; }
+
+/* ---- Modal ---- */
+.modal-overlay { position: fixed; inset: 0; background: rgba(10,15,25,.55); backdrop-filter: blur(3px); z-index: 100; display: grid; place-items: center; padding: 20px; animation: fade .2s ease; }
+.modal { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%; max-width: 470px; max-height: 88vh; overflow-y: auto; }
+.modal-h { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid var(--line-2); }
+.modal-h h3 { font-size: 1.15rem; font-weight: 800; }
+.modal-x { border: 0; background: transparent; font-size: 1.6rem; line-height: 1; color: var(--ink-3); cursor: pointer; padding: 0 4px; }
+.modal-x:hover { color: var(--ink); }
+.modal-b { padding: 22px; }
+.pricelink { background: none; border: 0; color: var(--info); font-weight: 700; font-size: .82rem; cursor: pointer; padding: 0; margin: 6px 0 4px; text-decoration: underline; }
+.pd-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+.pd-table td { padding: 9px 0; border-bottom: 1px solid var(--line-2); font-size: .92rem; color: var(--ink-2); }
+.pd-table td.num { text-align: right; font-weight: 700; color: var(--ink); }
+.pd-table tr.pd-total td { border-top: 2px solid var(--ink); border-bottom: 0; font-weight: 800; font-size: 1.05rem; color: var(--ink); padding-top: 11px; }
+
+/* ---- Destination cards ---- */
+.dest-real { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.dest-card { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); color: inherit; }
+a.dest-card.link { cursor: pointer; transition: border-color .15s, transform .12s; }
+a.dest-card.link:hover { border-color: var(--ink-3); transform: translateY(-2px); }
+.dc-ico { width: 40px; height: 40px; border-radius: 10px; background: var(--info-soft); color: var(--info); display: grid; place-items: center; flex: none; }
+.dc-t { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); font-weight: 700; }
+.dc-v { font-weight: 800; font-size: .96rem; margin-top: 3px; }
+.dc-s { font-size: .74rem; color: var(--ink-3); margin-top: 2px; }
+@media (max-width: 940px) { .dest-real { grid-template-columns: 1fr 1fr; } }

@@ -73,7 +73,11 @@ function mapGroup(g: SerpFlightGroup, index: number, query: TripQuery): TravelOp
     flight: { segments, layovers, stops, totalDurationMinutes: g.total_duration ?? 0, overnight: !!g.flights.some((f) => f.overnight) },
     amenities,
     priceBreakdown: { lines: [{ label: query.returnDate ? 'Fare (round trip)' : 'Fare (one way)', amount: round2(g.price ?? 0), included: false }], total: round2(g.price ?? 0) },
-    bookingUrl: `https://www.google.com/travel/flights?q=${encodeURIComponent(`flights from ${query.origin} to ${query.destination}`)}`,
+    bookingUrl: `https://www.google.com/travel/flights?q=${encodeURIComponent(
+      `flights from ${query.origin} to ${query.destination}` +
+        (query.departDate ? ` on ${query.departDate}` : '') +
+        (query.returnDate ? ` returning ${query.returnDate}` : ''),
+    )}`,
     highlights: [stops === 0 ? 'Nonstop' : `${stops} stop${stops > 1 ? 's' : ''}`, cabin],
     score: 0,
     savingsVsAverage: 0,
