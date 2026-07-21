@@ -22,9 +22,30 @@ export function airportByCode(code: string): Airport | null {
   return a ? { code: a.code, name: a.name, city: a.city || a.code, lat: a.lat, lon: a.lon } : null
 }
 
+/** ISO-2 country code for an airport (e.g. "US"), or "" if unknown. */
+export function countryOf(code: string): string {
+  return byCode.get(code.trim().toUpperCase())?.country ?? ''
+}
+
 /** Always returns something (placeholder at 0,0 for unknown codes so callers can detect it). */
 export function resolveAirport(code: string): Airport {
   return airportByCode(code) ?? { code: code.trim().toUpperCase(), name: code, city: code, lat: 0, lon: 0 }
+}
+
+export interface NearbyAirport { a: AirportRow; distanceMi: number }
+
+/** Nearest airports to a lat/lon (great-circle), for "airports near {city}" suggestions. */
+export function nearestAirports(lat: number, lon: number, limit = 4): NearbyAirport[] {
+  const R = 3958.8
+  const toRad = (d: number) => (d * Math.PI) / 180
+  const scored = rows.map((a) => {
+    const dLat = toRad(a.lat - lat)
+    const dLon = toRad(a.lon - lon)
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat)) * Math.cos(toRad(a.lat)) * Math.sin(dLon / 2) ** 2
+    return { a, distanceMi: Math.round(R * 2 * Math.asin(Math.min(1, Math.sqrt(h)))) }
+  })
+  scored.sort((x, y) => x.distanceMi - y.distanceMi)
+  return scored.slice(0, limit)
 }
 
 /** Ranked type-ahead search over code, city, and name. */

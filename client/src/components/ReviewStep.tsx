@@ -50,7 +50,7 @@ export function ReviewStep({ option, response, onBack }: Props) {
         <BookPanel option={option} res={response} bookingHost={bookingHost} />
       </div>
 
-      <DestinationInfo label={route.destinationLabel} coord={route.destination} />
+      <DestinationInfo label={route.destinationLabel} coord={route.destination} code={response.query.destination} checkIn={response.query.departDate} checkOut={response.query.returnDate} />
     </section>
   )
 }

@@ -10,6 +10,7 @@ import type { DataProvider } from './providers'
 export async function planTrip(query: TripQuery, provider: DataProvider): Promise<TripSearchResponse> {
   let options: TravelOption[]
   let route: RouteInfo
+  let priceInsights: TripSearchResponse['priceInsights']
 
   if (query.mode === 'Car') {
     const drive = await provider.getDrivingRoute(query.origin, query.destination)
@@ -23,7 +24,9 @@ export async function planTrip(query: TripQuery, provider: DataProvider): Promis
       route = carRoute(drive)
     }
   } else {
-    options = await provider.getFlights(query)
+    const flights = await provider.getFlights(query)
+    options = flights.options
+    priceInsights = flights.insights ?? undefined
     route = flightRoute(query)
   }
 
@@ -37,6 +40,7 @@ export async function planTrip(query: TripQuery, provider: DataProvider): Promis
     averagePrice,
     weights: normalizeWeights(query.weights),
     destination: destination ?? undefined,
+    priceInsights,
   }
 }
 

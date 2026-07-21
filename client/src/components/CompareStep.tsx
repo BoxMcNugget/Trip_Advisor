@@ -4,6 +4,7 @@ import type { TripSearchResponse, TravelMode, TravelOption, TripQuery, CabinClas
 import type { Weights4 } from '../ui'
 import { money, hours } from '../format'
 import { OptionCard } from './OptionCard'
+import { PriceInsightsBar } from './PriceInsights'
 import { Plane, Car, Check, ArrowRight, MapPin, Clock, Fuel, Bolt } from '../icons'
 
 interface Props {
@@ -100,6 +101,7 @@ export function CompareStep({ result, loading, error, onRetry, mode, setMode, qu
           </aside>
 
           <div className="results-list">
+            {result?.priceInsights && !error && <PriceInsightsBar insights={result.priceInsights} />}
             <div className="list-meta">
               <div className="count">{flights.length} of {allFlights.length} flights <span>· ranked by best value</span></div>
             </div>

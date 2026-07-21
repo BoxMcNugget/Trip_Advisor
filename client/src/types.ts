@@ -192,6 +192,18 @@ export interface DestinationOverview {
   food: FoodEstimate
 }
 
+export interface PricePoint {
+  date: string
+  price: number
+}
+
+export interface PriceInsights {
+  lowestPrice?: number
+  priceLevel?: string // "low" | "typical" | "high"
+  typicalRange?: [number, number]
+  history: PricePoint[]
+}
+
 export interface TripSearchResponse {
   query: TripQuery
   route: RouteInfo
@@ -199,4 +211,5 @@ export interface TripSearchResponse {
   averagePrice: number
   weights: ScoreWeights
   destination?: DestinationOverview
+  priceInsights?: PriceInsights
 }

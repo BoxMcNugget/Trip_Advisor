@@ -1,5 +1,19 @@
-import type { TravelOption, VehicleSpec, VehicleSelection, DestinationOverview, FlightItinerary, Layover, TripQuery } from '../types'
+import type { TravelOption, VehicleSpec, VehicleSelection, DestinationOverview, FlightItinerary, Layover, TripQuery, PriceInsights } from '../types'
 import { sample, routeKey, resolveAirport, type FlightDto, type RouteDataDto } from './sampleData'
+
+export interface FlightsResult { options: TravelOption[]; insights: PriceInsights | null }
+
+// Dev-only placeholder so the price-insights bar renders in local `vite dev`. Real insights
+// come from SerpApi in production.
+const SAMPLE_INSIGHTS: PriceInsights = {
+  priceLevel: 'typical',
+  lowestPrice: 96,
+  typicalRange: [168, 324],
+  history: Array.from({ length: 32 }, (_, i) => ({
+    date: `2026-06-${String((i % 30) + 1).padStart(2, '0')}`,
+    price: 235 + Math.round(45 * Math.sin(i / 3) - i),
+  })),
+}
 
 /**
  * The data seam. Today: SampleDataProvider (bundled JSON, runs in the browser).
@@ -7,7 +21,7 @@ import { sample, routeKey, resolveAirport, type FlightDto, type RouteDataDto } f
  * Functions (which hold the real API keys) and fall back to sample on failure.
  */
 export interface DataProvider {
-  getFlights(query: TripQuery): Promise<TravelOption[]>
+  getFlights(query: TripQuery): Promise<FlightsResult>
   getDrivingRoute(origin: string, destination: string): Promise<RouteDataDto | null>
   getGasPrice(routeKey: string): Promise<number>
   lookupVehicle(selection: VehicleSelection): Promise<VehicleSpec | null>
@@ -16,10 +30,10 @@ export interface DataProvider {
 }
 
 export class SampleDataProvider implements DataProvider {
-  async getFlights(query: TripQuery): Promise<TravelOption[]> {
+  async getFlights(query: TripQuery): Promise<FlightsResult> {
     const key = routeKey(query.origin, query.destination)
     const flights = sample.flights[key] ?? sample.flights['ORD-DEN'] ?? []
-    return flights.map((f) => mapFlight(f, Math.max(1, query.travelers)))
+    return { options: flights.map((f) => mapFlight(f, Math.max(1, query.travelers))), insights: SAMPLE_INSIGHTS }
   }
 
   async getDrivingRoute(origin: string, destination: string): Promise<RouteDataDto | null> {

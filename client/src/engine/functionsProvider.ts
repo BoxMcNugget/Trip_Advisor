@@ -1,6 +1,6 @@
-import type { TravelOption, VehicleSpec, VehicleSelection, DestinationOverview, TripQuery } from '../types'
+import type { VehicleSpec, VehicleSelection, DestinationOverview, TripQuery } from '../types'
 import type { RouteDataDto } from './sampleData'
-import { type DataProvider, SampleDataProvider } from './providers'
+import { type DataProvider, type FlightsResult, SampleDataProvider } from './providers'
 
 // In production the app shows real data or a clear error — never sample data dressed as real.
 // In local `vite dev` (where the /api functions don't run) it falls back to sample so the UI
@@ -10,9 +10,9 @@ const DEV = import.meta.env.DEV
 export class FunctionsProvider implements DataProvider {
   private sample = new SampleDataProvider()
 
-  async getFlights(query: TripQuery): Promise<TravelOption[]> {
+  async getFlights(query: TripQuery): Promise<FlightsResult> {
     try {
-      return await postJson<TravelOption[]>('/api/flights', query)
+      return await postJson<FlightsResult>('/api/flights', query)
     } catch (e) {
       if (DEV) return this.sample.getFlights(query)
       throw asError(e)

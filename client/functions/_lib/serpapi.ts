@@ -1,16 +1,17 @@
-import type { TravelOption, FlightSegment, Layover } from '../../src/types'
+import type { TravelOption, FlightSegment, Layover, PriceInsights } from '../../src/types'
 import type { TripQuery } from '../../src/types'
 import { resolveAirport } from '../../src/engine/sampleData'
 import { round2, airlineColor } from './util'
 
 export interface SerpEnv { SERPAPI_KEY?: string }
+export interface FlightsResult { options: TravelOption[]; insights: PriceInsights | null }
 
 export const hasSerp = (env: SerpEnv): boolean => !!env.SERPAPI_KEY
 
 const cabinClass: Record<string, string> = { Economy: '1', PremiumEconomy: '2', Business: '3', First: '4' }
 
-/** Calls SerpApi's Google Flights engine and maps to our TravelOption[]. Throws on failure. */
-export async function searchFlights(query: TripQuery, env: SerpEnv): Promise<TravelOption[]> {
+/** Calls SerpApi's Google Flights engine → mapped options plus Google's price insights. Throws on failure. */
+export async function searchFlights(query: TripQuery, env: SerpEnv): Promise<FlightsResult> {
   const roundTrip = !!query.returnDate
   const params = new URLSearchParams({
     engine: 'google_flights',
@@ -33,7 +34,21 @@ export async function searchFlights(query: TripQuery, env: SerpEnv): Promise<Tra
   if (body.error) throw new Error(`serpapi: ${body.error}`)
 
   const groups = [...(body.best_flights ?? []), ...(body.other_flights ?? [])]
-  return groups.map((g, i) => mapGroup(g, i, query)).filter((o): o is TravelOption => o !== null)
+  const options = groups.map((g, i) => mapGroup(g, i, query)).filter((o): o is TravelOption => o !== null)
+
+  const pi = body.price_insights
+  const insights: PriceInsights | null = pi
+    ? {
+        lowestPrice: pi.lowest_price,
+        priceLevel: pi.price_level,
+        typicalRange: pi.typical_price_range,
+        history: (pi.price_history ?? [])
+          .filter((p) => Array.isArray(p) && typeof p[1] === 'number')
+          .map(([ts, price]) => ({ date: new Date(ts * 1000).toISOString().slice(0, 10), price })),
+      }
+    : null
+
+  return { options, insights }
 }
 
 function mapGroup(g: SerpFlightGroup, index: number, query: TripQuery): TravelOption | null {
@@ -112,7 +127,12 @@ interface SerpResponse {
   error?: string
   best_flights?: SerpFlightGroup[]
   other_flights?: SerpFlightGroup[]
-  price_insights?: { lowest_price?: number; typical_price_range?: [number, number] }
+  price_insights?: {
+    lowest_price?: number
+    price_level?: string
+    typical_price_range?: [number, number]
+    price_history?: [number, number][]
+  }
 }
 interface SerpFlightGroup {
   flights: SerpFlight[]
